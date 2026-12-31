@@ -1,6 +1,6 @@
 // Beard and overgrown hair of the people who wait, so that they look in the sofa as they will in the chair. Packed by tools/build-hair.mjs.
 import * as THREE from 'three'; import { lockMesh } from './locks.js'; import { noiseTexture } from './skin.js'; import { LOOK } from './look.js';
-const OUT = '/assets/people/';
+const OUT = 'assets/people/';
 export async function loadWild() {
   const [info, bin] = await Promise.all([fetch(OUT + 'hair.json').then((r) => r.json()), fetch(OUT + 'hair.bin').then((r) => r.arrayBuffer())]), get = (A, [o, n], k = 1) => (k === 1 ? new A(bin, o, n) : Float32Array.from(new A(bin, o, n), (v) => v / k)); let noise = null;
   return { has: (id) => !!info[id], hairy: (id) => info[id].roots.n > 0,

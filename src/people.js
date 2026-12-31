@@ -1,7 +1,7 @@
 // Everybody but the customer in the chair: one skeleton, one set of movements, a face that can talk. Metres, feet on the floor, facing +z.
 import * as THREE from 'three';
 import { four } from './light.js'; import { loadWild } from './wild.js';
-const OUT = '/assets/people/', half = (n) => n / 32767, UPPER = /Neck|Head|Clavicle|UpperArm|Forearm|Hand|Finger|Spine1|Spine2/;
+const OUT = 'assets/people/', half = (n) => n / 32767, UPPER = /Neck|Head|Clavicle|UpperArm|Forearm|Hand|Finger|Spine1|Spine2/;
 
 export async function loadPeople(phone) {
   const [info, wild, near, street, moves] = await Promise.all([fetch(OUT + 'people.json').then((r) => r.json()), loadWild(), ...['near', 'street', 'moves'].map((f) => fetch(OUT + f + '.bin').then((r) => r.arrayBuffer()))]), T = new THREE.TextureLoader(), clips = new Map();

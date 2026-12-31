@@ -5,6 +5,8 @@
 **You are the only barber in an old neighbourhood shop, and the queue is getting impatient.**<br>
 A browser game about shaving, cutting hair and keeping up the small talk.
 
+**[Play it: codedbyemre.github.io/saskin-berber](https://codedbyemre.github.io/saskin-berber/)**
+
 ![Three.js](https://img.shields.io/badge/Three.js-12404F?logo=threedotjs&logoColor=white) ![JavaScript](https://img.shields.io/badge/JavaScript-12404F?logo=javascript) ![WebGL 2](https://img.shields.io/badge/WebGL_2-12404F?logo=webgl) ![Vite](https://img.shields.io/badge/Vite-12404F?logo=vite)
 
 <img src="docs/title.webp" width="800" alt="Title screen: a barber shop built into a shaving mug with a roof of foam">

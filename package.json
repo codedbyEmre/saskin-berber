@@ -9,7 +9,8 @@
     "build": "vite build",
     "preview": "vite preview --port 4174 --strictPort",
     "test": "node tools/test-rules.mjs && node tools/test-hit.mjs && node tools/test-trim.mjs && node tools/test-waiting.mjs && node tools/test-day.mjs && node tools/test-ritual.mjs && node tools/test-doze.mjs && node tools/test-tutor.mjs && node tools/test-english.mjs",
-    "phone": "vite build && vite preview --host --port 4174 --strictPort"
+    "phone": "vite build && vite preview --host --port 4174 --strictPort",
+    "deploy": "npm test && vite build && sh tools/deploy.sh"
   },
   "dependencies": {
     "@fontsource-variable/dynapuff": "^6.0.1",

@@ -5,7 +5,7 @@ import * as THREE from 'three';
 const PIVOT = [0, -11.5, -1.5], NECK = [-13.5, -5.5]; // the neck bends around PIVOT; below NECK[0] nothing turns, above NECK[1] everything does
 export const EXPR = ['open', 'funnel', 'pucker', 'smile', 'frown', 'stretch', 'upper', 'side', 'brows', 'angry', 'blinkL', 'blinkR', 'squint', 'wide', 'puff'];
 
-export async function loadHeadData(url = '/assets/head/') {
+export async function loadHeadData(url = 'assets/head/') {
   const [info, bin] = await Promise.all([fetch(url + 'head.json').then((r) => r.json()), fetch(url + 'head.bin').then((r) => r.arrayBuffer())]);
   const get = (T, [off, n]) => new T(bin, off, n);
   const d = { info, uv: get(Uint16Array, info.uv), hair: get(Uint8Array, info.hair), ao: get(Uint8Array, info.ao), region: get(Uint8Array, info.region), grain: get(Int8Array, info.grain), parts: {}, faces: {}, expr: {} };

@@ -4,7 +4,7 @@ import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'; import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 import { ROOM, SUN, WIN, DOOR, PROPS, CHAIR, pullOut, planes, pieces } from './room.js'; import { loadLight, four } from './light.js'; import * as P from './paint.js';
 
-const OUT = '/assets/shop/', S = (o) => new THREE.MeshStandardMaterial(o);
+const OUT = 'assets/shop/', S = (o) => new THREE.MeshStandardMaterial(o);
 export async function makeShop(renderer, { phone = false } = {}) {
   const [light, gltf] = await Promise.all([loadLight(), new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).loadAsync(OUT + 'props.glb')]), T = new THREE.TextureLoader(), scene = new THREE.Scene(), moving = {};
   const pic = (f, rep, data) => { const t = T.load(OUT + f + '.webp'); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(...(Array.isArray(rep) ? rep : [1 / rep, 1 / rep])); t.anisotropy = 8; if (!data) t.colorSpace = THREE.SRGBColorSpace; return t; }, set = (id, m, bump = 1) => ({ map: pic(id + '_color', m), normalMap: pic(id + '_normal', m, true), roughnessMap: pic(id + '_rough', m, true), normalScale: new THREE.Vector2(bump, bump) });

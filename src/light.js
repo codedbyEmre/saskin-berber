@@ -2,7 +2,7 @@
 // a grid for people. Shiny surfaces mirror the room itself, corrected for where they stand in it.
 import * as THREE from 'three';
 import { ROOM } from './room.js';
-export async function loadLight(url = '/assets/light/') { const [info, bin, map] = await Promise.all([fetch(url + 'room.json').then((r) => r.json()), fetch(url + 'room.bin').then((r) => r.arrayBuffer()), new THREE.TextureLoader().loadAsync(url + 'room.webp')]); map.generateMipmaps = false; map.minFilter = THREE.LinearFilter; map.flipY = false; return new Light(info, bin, map); }
+export async function loadLight(url = 'assets/light/') { const [info, bin, map] = await Promise.all([fetch(url + 'room.json').then((r) => r.json()), fetch(url + 'room.bin').then((r) => r.arrayBuffer()), new THREE.TextureLoader().loadAsync(url + 'room.webp')]); map.generateMipmaps = false; map.minFilter = THREE.LinearFilter; map.flipY = false; return new Light(info, bin, map); }
 const PARS = `varying vec3 vRoom; uniform vec3 uRoomMin, uRoomMax, uRoomEye;\n#include <envmap_physical_pars_fragment>`, BENT = 'reflectVec = transformDirectionByInverseViewMatrix( reflectVec, viewMatrix );';
 export class Light {
   constructor(info, bin, map) { Object.assign(this, { info, bin, map }); this.top = info.top; this.grid = new Int16Array(bin, info.grid.off); this.u = { uRoomMin: { value: new THREE.Vector3(ROOM.x0, 0, ROOM.z0) }, uRoomMax: { value: new THREE.Vector3(ROOM.x1, ROOM.h, ROOM.z1) }, uRoomEye: { value: new THREE.Vector3(0.2, 1.45, -0.9) } }; this.missing = []; }

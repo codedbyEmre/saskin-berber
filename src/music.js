@@ -3,7 +3,7 @@ export const TURN = ['turku', 'ikindi', 'oyun']; // the order the radio goes thr
 const PIECES = { ikindi: 32 * 4 * 60 / 92, oyun: 24 * 9 * 60 / 262, turku: 32 * 4 * 60 / 100 }, CUT = 0.1; // exact lengths in seconds; every file runs on a little past its end, so the loop may start at CUT
 export function makeMusic(sound) {
   let on = localStorage.getItem('muzik') !== 'kapali', out = null, now = null, want = null, rate = 1, duck = 1; const bufs = {}, LEVEL = 0.36;
-  const load = (k) => (bufs[k] ??= fetch(`/assets/music/${k}.m4a`).then((r) => r.arrayBuffer()).then((b) => sound.ctx.decodeAudioData(b)));
+  const load = (k) => (bufs[k] ??= fetch(`assets/music/${k}.m4a`).then((r) => r.arrayBuffer()).then((b) => sound.ctx.decodeAudioData(b)));
   const level = (t = 0.4) => out?.gain.setTargetAtTime(on ? LEVEL * duck : 0, sound.ctx.currentTime, t);
   async function tune(k, fade = 1.2) {
     want = k; if (!sound.ctx || now?.k === k) return; const A = sound.ctx; if (!out) { out = A.createGain(); out.gain.value = 0; out.connect(A.destination); level(); } let b; try { b = await load(k); } catch { delete bufs[k]; return; } if (want !== k || now?.k === k) return;
