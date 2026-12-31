@@ -1,0 +1,29 @@
+{
+  "name": "saskin-berber",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Şaşkın Berber: a browser game about shaving a customer who will not stop talking",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --port 5174 --strictPort",
+    "build": "vite build",
+    "preview": "vite preview --port 4174 --strictPort",
+    "test": "node tools/test-rules.mjs && node tools/test-hit.mjs && node tools/test-trim.mjs && node tools/test-waiting.mjs && node tools/test-day.mjs && node tools/test-ritual.mjs",
+    "phone": "vite build && vite preview --host --port 4174 --strictPort"
+  },
+  "dependencies": {
+    "@fontsource-variable/dynapuff": "^6.0.1",
+    "@fontsource/m-plus-rounded-1c": "^6.0.1",
+    "three": "^0.187.0",
+    "vite": "^8.4.3"
+  },
+  "devDependencies": {
+    "@gltf-transform/core": "^4.5.1",
+    "@gltf-transform/extensions": "^4.5.1",
+    "@gltf-transform/functions": "^4.5.1",
+    "meshoptimizer": "^1.3.0",
+    "opentype.js": "^2.0.2",
+    "sharp": "^0.35.6",
+    "wawoff2": "^2.0.1"
+  }
+}

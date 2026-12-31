@@ -1,0 +1,12 @@
+node_modules
+dist
+assets-src/ict
+assets-src/rocketbox
+.DS_Store
+*.local
+.env
+.env.*
+/promo/
+assets-src/shop
+assets-src/people
+.claude/
