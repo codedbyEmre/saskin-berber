@@ -1,5 +1,15 @@
 // Everything the waiting customers say. Three steps: mutter, complain, revolt. Then what they say when something happens.
+import * as english from './lines.en.js'; import { EN } from './i18n.js';
 export const LINES = {
+  trial: { name: 'Rıza Dayı',
+    say: [
+      ['Hrrr... pışşş...', 'Torna... açık kaldı... hrrr...', 'Mmm... iki ekmek al... hrrr...', 'Pışşş... altıya on var... hrrr...', 'Hrrr... beş dakka daha hanım...'],
+      ['Hrrr... usta... sıra... pışşş...', 'Mmm... sıra kimde... hrrr...', 'Hrrr... çayım soğudu... pışşş...'],
+      ['Hrrr... kalkacağım birazdan... pışşş...', 'Mmm... akşam oldu mu... hrrr...'],
+    ],
+    nick: ['Hı?! Kim kesildi?', 'Rüyamda torna kesti sandım...'], tea: ['Çay mı dedin... koy, koy... hrrr...', 'Şekersiz olsun... pışşş...'], calm: ['Hrrr... gel, gel...', 'Mmm... acele yok... hrrr...'], go: ['Ben gideyim, yatağım bekler beni!'],
+    hi: ['Selamün aleyküm... iki dakika kestireyim.'], radio: ['Mmm... annem de söylerdi... hrrr...'],
+  },
   hikmet: { name: 'Hikmet Amca',
     say: [
       ['Biz askerdeyken iki dakikada tıraş olurduk.', 'Bu gazeteyi ikinci kez okuyorum.', 'Rahmetli Berber Nuri olsa çoktan bitmişti.', 'Acelem yok evladım, emekliyim. Şimdilik.', 'Hava da ne güzel, parkta otururdum ben.'],
@@ -7,6 +17,7 @@ export const LINES = {
       ['Torunum sakal bıraktı, ben hâlâ buradayım!', 'Ben bu dükkânın açılışında da bekliyordum!', 'Kalkıyorum bak, dizim tuttu yoksa kalkmıştım!', 'Askerlik bile bitti, bu tıraş bitmedi!'],
     ],
     nick: ['Eyvah, ben evde kendim keserim.', 'Kolonyayı hazırla evladım, lazım olacak.'], tea: ['Hah, şimdi oldu. Eline sağlık.', 'Şekeri iki olsun, doktor duymasın.'], calm: ['Hadi bakalım, bekleriz.', 'Söz verdin, saatime bakıyorum.'], go: ['Ben gidip çınarın altında oturayım, daha hızlı biter!', 'Hadi eyvallah, sakalla yaşarım ben!'],
+    hi: ['Kolay gelsin evladım. Sıra bende mi?'], radio: ['Aç evladım, aç şunun sesini.'],
   },
   yasar: { name: 'Kasap Yaşar',
     say: [
@@ -15,6 +26,7 @@ export const LINES = {
       ['Usta, ver şu usturayı, ben yapayım!', 'Bu kuzu olsa çoktan kebap olmuştu!', 'Bıçak bende de var, ama ben kullanıyorum!', 'Kasabım ben kasap, heykel değilim!'],
     ],
     nick: ['Usta, bizde bile bu kadar kesilmiyor!', 'Eti ben keserim, sen kılı kes!'], tea: ['Çay iyi geldi, demi yerinde.', 'Hah, bir de yanına simit olsa.'], calm: ['İyi, ama kıyma beklemez.', 'Tamam usta, bir çaylık daha.'], go: ['Ben gidiyorum, kıyma yalnız kaldı!', 'Sakal kalsın, dükkân elden gidiyor!'],
+    hi: ['Selam usta, iki dakikada çıkar mıyız?'], radio: ['Bu türküyü bizim çırak hep söyler.'],
   },
   cemal: { name: 'Taksici Cemal',
     say: [
@@ -23,6 +35,7 @@ export const LINES = {
       ['Kornaya basacağım şimdi, haberin olsun!', 'Çekiciyi çağırdılar, görüyorum buradan!', 'Taksimetre yazmayı bıraktı, utandı!', 'Bas gaza usta, bas!'],
     ],
     nick: ['Kaza yaptın usta, tutanak tutalım mı?', 'Frene bas, frene!'], tea: ['Hah, mola yeri gibi oldu.', 'Çay tamam, benzin de alsak yola çıkarız.'], calm: ['Beklemeye alıyorum, ona göre.', 'Tamam, dörtlüleri yaktım.'], go: ['Yolcu çıktı usta, kaçtım ben!', 'Bu durakta iş yok, ben döndüm!'],
+    hi: ['Selam usta! Arabayı kapıya bıraktım.'], radio: ['Usta bu kanal bizim taksidekinden net.'],
   },
   serkan: { name: 'Damat Serkan',
     say: [
@@ -31,11 +44,12 @@ export const LINES = {
       ['Usta, evleniyorum ben, bugün!', 'Kayınvalidem yolda, kaçacak yer yok!', 'Çocuğum olacak, hâlâ burada olacağım!', 'Fotoğraflarda sakallı çıkacağım, anlıyor musun!'],
     ],
     nick: ['Bana yapma onu, nikâhım var!', 'Düğüne yara bandıyla mı gideceğim?'], tea: ['Oh, elim titremiyor artık.', 'Sağ ol, sabahtan beri bir şey yemedim.'], calm: ['Peki, ama beşte usta, beşte!', 'Söz mü? Söz ver.'], go: ['Sakallı evleniyorum, hakkını helal et!', 'Gelin gitti, ben de gidiyorum!'],
+    hi: ['Usta, nikâh beşte! Sıra var mı?'], radio: ['Düğünde de bunu çalın diyeceğim!'],
   },
 };
 // Said in the chair: what he wants, and how he finds the work (the shave, the haircut).
 export const CHAIR_LINES = {
-  trial: { name: 'Tornacı Rıza', want: { beard: ['Saç mı kaldı usta? Sakalı al sen.'] }, shave: { happy: ['Ellerine sağlık usta, bebek gibi oldum!'], meh: ['Biraz yandı ama olsun, sağ ol.'], angry: ['Usta bu ne! Torna tezgâhı daha nazik!'] } },
+  trial: { name: 'Rıza Dayı', want: { beard: ['Saç mı kaldı usta? Sakalı al sen.'] }, shave: { happy: ['Ellerine sağlık usta, bebek gibi oldum!'], meh: ['Biraz yandı ama olsun, sağ ol.'], angry: ['Usta bu ne! Torna tezgâhı daha nazik!'] } },
   hikmet: { name: 'Hikmet Amca', want: { beard: ['Sakal evladım. Torunu öperken batıyormuş.'], hair: ['Saç evladım. Hanım beni aslan sanmış.'], both: ['İkisi de evladım, nüfus cüzdanıma benzet.'] },
     shave: { happy: ['Allah razı olsun evladım, yirmi yaş gençleştim!'], meh: ['Eh, askerdekinden iyi. Sağ ol.'], angry: ['Evladım sen tıraş mı ettin, rende mi?'] }, cut: { happy: ['Oh, başım hafifledi. Eline sağlık evladım!'], meh: ['Bir yanı yamuk ama ben de yamuğum zaten.'], angry: ['Evladım bu saç mı, sürülmüş tarla mı?'] } },
   yasar: { name: 'Kasap Yaşar', want: { beard: ['Sakal usta. Kıymaya düşecek diye korkuyorum.'], hair: ['Saç usta. Boneye sığmıyor artık.'], both: ['Saç, sakal, hepsi. Kemiği kalsın yeter.'] },
@@ -69,6 +83,10 @@ export const RITE_LINES = {
   cemal: { towel: 'Ohh... Kaloriferi açtın usta.', burn: 'Yandım! Motor hararet yaptı!', fresh: 'Oh, bütün camları açtın usta.', sting: 'Of! Egzoz gibi yaktı!' },
   serkan: { towel: 'Ohh... Nikâhı unuttum bir an.', burn: 'Yandım! Kulaksız mı evleneyim?', fresh: 'Oh, şimdi damat kokuyorum!', sting: 'Of! Ağlıyorum, mutluluktan değil!' },
 };
+// Rıza Dayı in the chair: nodding off, snoring, jerking awake, being woken
+export const DOZE_LINES = { nod: 'Hıı... sen devam et usta...', snore: 'Hrrr... pışşş...', jerk: 'Ha! Torna açık kaldı!', woke: 'Ha? İçim geçmiş, kusura bakma.' };
 export const COMING = ['Geliyorum abi!', 'Bitti bitti, sıra sende!', 'İki dakika abi, iki!', 'Az kaldı, vallahi az kaldı!'];
 // Under the name while the shop opens.
 export const OPENING = ['Havlular ısınıyor', 'Usturalar bileniyor', 'Kolonya şişesi doldu', 'Çaylar demleniyor'];
+// in English the same shelves are filled from the other book, before anybody reads them
+if (EN) for (const [name, mine] of Object.entries({ LINES, CHAIR_LINES, STORIES, HUSHED, HELLO, RITE_LINES, DOZE_LINES, COMING, OPENING })) { if (Array.isArray(mine)) mine.splice(0, mine.length, ...english[name]); else Object.assign(mine, english[name]); }

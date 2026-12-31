@@ -36,6 +36,7 @@
   <div id="till"><b id="money">0 ₺</b><span id="gain" aria-hidden="true"></span></div>
   <ol id="queue" aria-label="Bekleyenler"></ol>
   <p id="tip" role="status"></p>
+  <div id="coach" role="status" hidden><p></p><button id="coachSkip" type="button">Öğreticiyi geç</button></div>
   <button id="turnL" class="round turn" aria-label="Başını sola çevir"><svg><use href="#i-turn"/></svg><kbd>A</kbd></button>
   <button id="turnR" class="round turn" aria-label="Başını sağa çevir"><svg><use href="#i-turn"/></svg><kbd>D</kbd></button>
   <div id="tools" role="group" aria-label="Tıraş">
@@ -45,6 +46,7 @@
   </div>
   <button id="ask" class="go" hidden>Saç mı, sakal mı?<kbd>Boşluk</kbd></button>
   <p id="says" role="status" hidden><i></i><b></b><span></span></p>
+  <button id="wake" class="go" hidden>Dayı, uyan!<kbd>Boşluk</kbd></button>
 </div>
 
 <div id="talk">
@@ -56,6 +58,7 @@
 <section id="paid" class="towel" hidden aria-live="polite"><h2></h2><p class="says"></p><div class="stars" role="img"></div><p class="sum"></p></section>
 
 <section id="title">
+  <button id="lang" type="button" translate="no"></button>
   <h1 aria-label="Şaşkın Berber"></h1>
   <nav class="towel" aria-label="Ana menü"><button id="start" disabled>Dükkân açılıyor…</button><button id="how">Nasıl oynanır?</button><button id="options">Ayarlar</button><p id="best" hidden></p></nav>
   <p class="keys"><kbd>↑</kbd><kbd>↓</kbd> Seç <kbd>Enter</kbd> Aç</p>
@@ -66,12 +69,15 @@
   <li><svg><use href="#i-razor"/></svg><p><b>Basılı tut.</b> Havlu, köpük, ustura, makine, makas, kolonya: hepsi böyle. Acele etme.</p></li>
   <li><svg><use href="#i-flame"/></svg><p><b>Alevi hemen çek.</b> Kulak tüylerine değdir, bekletme. Yoksa yanar.</p></li>
   <li><svg><use href="#i-chat"/></svg><p><b>Muhabbet et.</b> Dinlersen bahşiş artar ama güldürür. Gülünce elini çek, yoksa keser.</p></li>
+  <li><svg><use href="#i-eye"/></svg><p><b>Uyuyanı kolla.</b> Rıza Dayı koltukta uyuyabilir. Seslen, ya da horlayınca usturayı çek.</p></li>
   <li><svg><use href="#i-tea"/></svg><p><b>Sırayı idare et.</b> Söylenene dokun ya da çay söyle. Süre bitmeden herkesi tıraş et.</p></li>
 </ol><dl class="fine"><div><dt><kbd>Boşluk</kbd></dt><dd>Geliyorum abi!</dd></div><div><dt><kbd>A</kbd><kbd>D</kbd></dt><dd>Başını çevir</dd></div><div><dt><kbd>3</kbd></dt><dd>Çay söyle</dd></div><div><dt><kbd>Z</kbd><kbd>X</kbd><kbd>C</kbd></dt><dd>Cevap ver</dd></div><div><dt><kbd>E</kbd></dt><dd>Etrafa bak</dd></div></dl><form method="dialog"><button class="go">Tamam</button></form></dialog>
 
-<dialog id="set" class="towel"><h2>Ayarlar</h2><label>Müzik <input type="checkbox" id="music" role="switch" checked></label><label>Dükkân sesleri <input type="checkbox" id="sound" role="switch" checked></label><div class="mid"><button id="again">Baştan başla</button><button id="home">Ana ekrana dön</button></div><form method="dialog"><button class="go">Devam et</button></form></dialog>
+<dialog id="set" class="towel"><h2>Ayarlar</h2><label>Müzik <input type="checkbox" id="music" role="switch" checked></label><label>Dükkân sesleri <input type="checkbox" id="sound" role="switch" checked></label><label>Öğretici <input type="checkbox" id="tutor" role="switch"></label><div class="mid"><button id="again">Baştan başla</button><button id="home">Ana ekrana dön</button></div><form method="dialog"><button class="go">Devam et</button></form></dialog>
 
-<dialog id="end" class="towel"><h2></h2><div class="stars" role="img"></div><p class="big"></p><dl></dl><p class="record" hidden>Yeni rekor!</p><button class="go" id="retry">Bir gün daha</button><button id="leave">Ana ekran</button></dialog>
+<dialog id="end" class="towel"><h2></h2><div class="stars" role="img"></div><p class="big"></p><dl></dl><p class="record" hidden>Yeni rekor!</p><button class="go" id="retry">Bir gün daha</button><div class="mid"><button id="picture" hidden>Günün resmi</button><button id="leave">Ana ekran</button></div></dialog>
+
+<dialog id="shot" class="towel"><img alt="Günün resmi"><div class="actions"><button id="send" class="go" type="button" hidden>Paylaş</button><a id="save" class="go" download="saskin-berber.png">İndir</a></div><form method="dialog" class="mid"><button>Kapat</button></form></dialog>
 
 <div id="wipe" aria-hidden="true"></div>
 <script type="module" src="/src/main.js"></script>

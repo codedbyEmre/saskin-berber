@@ -26,9 +26,9 @@ assets/shop/*_color.webp, *_normal.webp, *_rough.webp
 assets/light/room.webp, room.bin, room.json
                                   Made for this game by tools/bake-light.mjs
 
-assets/ui/*.webp                  Portraits: pictures of the four avatars above, taken in this game by tools/portraits.mjs
+assets/ui/*.webp                  Portraits: pictures of the five customers' avatars above, taken in this game by tools/portraits.mjs
 
-assets/music/ikindi.m4a, oyun.m4a Composed and played for this game by tools/build-music.mjs (own melodies, instruments made in code, no samples)
+assets/music/ikindi.m4a, oyun.m4a, turku.m4a Composed and played for this game by tools/build-music.mjs (own melodies, instruments made in code, no samples)
 
 Lettering                         DynaPuff, The DynaPuff Project Authors, SIL Open Font License 1.1, https://github.com/googlefonts/dynapuff
                                   M PLUS Rounded 1c, The M+ FONTS Project Authors, SIL Open Font License 1.1, https://github.com/coz-m/MPLUS_FONTS

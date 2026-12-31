@@ -3,7 +3,7 @@ import * as THREE from 'three'; import { lockMesh } from './locks.js'; import { 
 const OUT = '/assets/people/';
 export async function loadWild() {
   const [info, bin] = await Promise.all([fetch(OUT + 'hair.json').then((r) => r.json()), fetch(OUT + 'hair.bin').then((r) => r.arrayBuffer())]), get = (A, [o, n], k = 1) => (k === 1 ? new A(bin, o, n) : Float32Array.from(new A(bin, o, n), (v) => v / k)); let noise = null;
-  return { has: (id) => !!info[id],
+  return { has: (id) => !!info[id], hairy: (id) => info[id].roots.n > 0,
     // the beard: the avatar's own face, drawn a few times further out; it moves with the mouth because it shares bones and shapes
     beard(id, face, lit, layers) {
       const d = info[id], src = face.geometry, B = get(Uint8Array, d.beard), idx = [], T = src.index.array; for (let i = 0; i < T.length; i += 3) if (B[T[i]] + B[T[i + 1]] + B[T[i + 2]] > 30) idx.push(T[i], T[i + 1], T[i + 2]);

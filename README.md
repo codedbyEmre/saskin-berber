@@ -9,7 +9,7 @@ A browser game about shaving, cutting hair and keeping up the small talk.
 
 <img src="docs/title.webp" width="800" alt="Title screen: a barber shop built into a shaving mug with a roof of foam">
 
-The game is in Turkish.
+The game speaks Turkish and English.
 
 </div>
 
@@ -25,8 +25,11 @@ One working day lasts five minutes, and five customers want your chair. Ask each
 
 - **The whole ritual.** Hot towel, lather and razor, clippers and scissors, ear flame, lemon cologne and the hand mirror.
 - **A customer who will not stop talking.** Listening raises the tip, but his jokes make him laugh, and a laughing face and a razor do not mix.
-- **A queue with little patience.** The people waiting grumble in speech bubbles. Calm them down or order tea.
-- **A living shop.** A radio, a television, a ceiling fan, and a street with passers-by outside the window.
+- **A queue with little patience.** The people waiting grumble in speech bubbles. Calm them down or order tea. More of them walk in during the day.
+- **One of them falls asleep.** Wake him, or lift the razor before he jerks awake.
+- **A short tutorial** for the first customer, with the clock stopped.
+- **A picture of the day** to save or share: every customer as he left your chair.
+- **A living shop.** A radio with a folk song, a television, a ceiling fan, and a street with passers-by outside the window.
 - **One-handed play.** Press and hold to work. The next tool picks itself and his head turns by itself.
 - **Its own music and sounds**, made in code for this game.
 

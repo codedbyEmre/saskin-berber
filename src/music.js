@@ -1,5 +1,6 @@
-// The radio on the shelf. Two pieces composed for this game (tools/build-music.mjs): a slow one for the afternoon, a 9/8 for when it gets lively.
-const PIECES = { ikindi: 32 * 4 * 60 / 92, oyun: 24 * 9 * 60 / 262 }, CUT = 0.1; // exact lengths in seconds; every file runs on a little past its end, so the loop may start at CUT
+// The radio on the shelf. Three pieces composed for this game (tools/build-music.mjs): a slow one for the afternoon, a folk song, a 9/8 for when it gets lively.
+export const TURN = ['turku', 'ikindi', 'oyun']; // the order the radio goes through, one station for each customer
+const PIECES = { ikindi: 32 * 4 * 60 / 92, oyun: 24 * 9 * 60 / 262, turku: 32 * 4 * 60 / 100 }, CUT = 0.1; // exact lengths in seconds; every file runs on a little past its end, so the loop may start at CUT
 export function makeMusic(sound) {
   let on = localStorage.getItem('muzik') !== 'kapali', out = null, now = null, want = null, rate = 1, duck = 1; const bufs = {}, LEVEL = 0.36;
   const load = (k) => (bufs[k] ??= fetch(`/assets/music/${k}.m4a`).then((r) => r.arrayBuffer()).then((b) => sound.ctx.decodeAudioData(b)));
@@ -13,8 +14,8 @@ export function makeMusic(sound) {
   return {
     get on() { return on; }, get playing() { return on ? now?.k : null; }, get rate() { return rate; }, get gain() { return out; },
     play() { tune(want || 'ikindi'); }, set(v) { on = v; localStorage.setItem('muzik', on ? 'acik' : 'kapali'); if (on && !now) tune(want || 'ikindi'); level(0.12); },
-    // a new customer: the radio moves on to the other piece
-    next() { if (rate === 1) tune(want === 'oyun' ? 'ikindi' : 'oyun'); }, hurry(k) { tune('oyun', 0.6); pace(k > 1 ? 1.09 : 1.03); }, calm() { pace(1); tune('ikindi'); },
+    // the shop opens with the türkü; a new customer: the radio moves on. Both say whether the station changed
+    open() { const was = want; pace(1); tune('turku', 1.6); return was !== 'turku'; }, next() { if (rate !== 1) return false; tune(TURN[(TURN.indexOf(want) + 1) % TURN.length]); return true; }, get wants() { return want; }, hurry(k) { tune('oyun', 0.6); pace(k > 1 ? 1.09 : 1.03); }, calm() { pace(1); tune('ikindi'); },
     duck(v) { if (duck !== v) { duck = v; level(0.25); } },
   };
 }
