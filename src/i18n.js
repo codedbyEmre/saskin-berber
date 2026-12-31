@@ -2,6 +2,7 @@
 // The customers' own lines have a file of their own (lines.en.js). tools/test-english.mjs looks for anything left over.
 import WORDS from './en.js';
 const here = typeof location === 'undefined' ? null : location; /* no page: the tests, and they speak Turkish */
+export const LANGS = [['tr', 'Türkçe'], ['en', 'English'], ['trr', 'Taushiro', false]]; /* each under its own name, whichever one is spoken; false: on the list, not spoken yet */
 export const LANG = here && (new URLSearchParams(here.search).get('lang') || localStorage.getItem('dil')) === 'en' ? 'en' : 'tr', EN = LANG === 'en';
 export const T = (s, ...a) => { let t = s; if (EN) { if (WORDS[s] === undefined) (window.__misses ??= []).push(s); else t = WORDS[s]; } return a.length ? t.replace(/\{(\d)\}/g, (_, i) => a[i]) : t; };
 // everything already written in the page itself
