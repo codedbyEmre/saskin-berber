@@ -1,0 +1,39 @@
+Şaşkın Berber: where the assets come from
+
+assets/head/head.bin, head.json   Head, faces and expressions: ICT-FaceKit Light, University of Southern California Institute for Creative
+                                  Technologies, MIT licence, https://github.com/USC-ICT/ICT-FaceKit (mixed and repacked by tools/build-head.mjs)
+assets/head/*.webp                Skin: Microsoft Rocketbox avatars Male_Adult_03 (m004), Business_Male_04 (m015), Male_Adult_13 (yasar), Wood_Male_01
+                                  (cemal) and Business_Male_03 (serkan), Microsoft, MIT licence, https://github.com/microsoft/Microsoft-Rocketbox
+                                  (moved onto the head above, painted beards and the cap removed, by tools/build-head.mjs)
+
+assets/people/near.bin, street.bin, people.json, *_body.webp, *_body_n.webp, *_head.webp, *_opacity.webp
+                                  People: Microsoft Rocketbox avatars, Microsoft, MIT licence, https://github.com/microsoft/Microsoft-Rocketbox
+                                  (made smaller and repacked by tools/build-people.mjs): hikmet Male_Adult_03, yasar Male_Adult_13,
+                                  cemal Wood_Male_01, serkan Business_Male_03, trial Business_Male_04, s1 Female_Adult_09, s2 Female_Adult_06,
+                                  s3 Male_Adult_10, s4 Female_Child_01, s5 Male_Child_01, s6 Business_Female_02, s7 Male_Adult_08,
+                                  s8 Male_Adult_05, s9 Female_Adult_14, s10 Delivery_Male_01
+assets/people/moves.bin           Movements: Microsoft Rocketbox animations, Microsoft, MIT licence, same address (22 of them, repacked by the same tool)
+assets/people/hair.bin, hair.json Beards and overgrown hair of the waiting customers, made for this game by tools/build-hair.mjs; the same tool took the
+                                  painted beard out of cemal_head.webp (Microsoft Rocketbox, as above)
+assets/people/cape.bin            Made for this game by tools/build-cape.mjs
+
+assets/shop/props.glb             Furniture: Poly Haven, CC0, https://polyhaven.com (made smaller by tools/build-shop.mjs): BarberShopChair_01, sofa_02,
+                                  ArmChair_01, Television_01, wall_clock, ceiling_fan, modern_ceiling_lamp_01, vintage_wooden_drawer_01, side_table_01,
+                                  potted_plant_01, potted_plant_04, hanging_picture_frame_01, street_lamp_01, planter_box_01, boombox
+assets/shop/*_color.webp, *_normal.webp, *_rough.webp
+                                  Surfaces: Poly Haven, CC0, https://polyhaven.com: beige_wall_001, oak_veneer_01, brick_pavement_02, asphalt_02
+
+assets/light/room.webp, room.bin, room.json
+                                  Made for this game by tools/bake-light.mjs
+
+assets/ui/*.webp                  Portraits: pictures of the five customers' avatars above, taken in this game by tools/portraits.mjs
+
+assets/music/ikindi.m4a, oyun.m4a, turku.m4a Composed and played for this game by tools/build-music.mjs (own melodies, instruments made in code, no samples)
+
+Lettering                         DynaPuff, The DynaPuff Project Authors, SIL Open Font License 1.1, https://github.com/googlefonts/dynapuff
+                                  M PLUS Rounded 1c, The M+ FONTS Project Authors, SIL Open Font License 1.1, https://github.com/coz-m/MPLUS_FONTS
+                                  (the logo in src/logo.js is drawn from DynaPuff by tools/build-logo.mjs)
+
+The first screen, signs, posters, tiles, newspaper, lines and all sounds are made in code for this game. Shops, people and the football club are invented.
+
+Licence texts of the MIT and Open Font License material above: assets/licenses/
