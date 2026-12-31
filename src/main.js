@@ -1,12 +1,13 @@
 // Şaşkın Berber: one barber, one chair, one clock, and a shop full of people who are in a hurry.
 import * as THREE from 'three';
-import { T, EN, translate, setLang } from './i18n.js';
+import { T, EN, translate } from './i18n.js';
+import { langMenu } from './langmenu.js';
 import { loadHeadData } from './head.js'; import { CHIN, SKULL, eyeAt, facing } from './angles.js'; import { BLADE, BRUSH } from './shave.js'; import { Day, DAY } from './day.js'; import * as K from './skin.js'; import { makeScene, razor, brush, clippers, scissors } from './scene.js'; import { makeClient } from './client.js';
 import { makeShop } from './shop.js'; import { loadPeople } from './people.js'; import { makeStreet } from './street.js'; import { Layers } from './layers.js'; import { toHead, TILT } from './customer.js'; import { HEAD } from './room.js';
 import { checkShadows } from './shadows.js'; import { makeCrew } from './crew.js'; import { Waiting, TEA_WAIT, cast as dayCast, SLEEPER } from './waiting.js'; import { CHAIR_LINES, RITE_LINES, OPENING, DOZE_LINES } from './lines.js'; import { Doze, DOZE } from './doze.js'; import { lesson, LESSONS } from './tutor.js'; import { snap, image, dayPicture } from './share.js'; import { makeBubbles } from './bubbles.js'; import { makeSound } from './sound.js'; import { makeMusic } from './music.js'; import { makeHand } from './hand.js'; import { makeMirror } from './mirror.js'; import { makeRites } from './rites.js'; import { Chat, CHAT } from './chat.js'; import { makePace } from './pace.js'; import { makeUi } from './ui.js'; import { makeTitle } from './title.js'; import logo from './logo.js';
 
 const $ = (id) => document.getElementById(id), canvas = $('view'), Q = new URLSearchParams(location.search), phone = matchMedia('(pointer: coarse)').matches || Q.has('phone'), V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z), clamp = (x, a, b) => Math.max(a, Math.min(b, x)), ease = (t) => t * t * (3 - 2 * t);
-translate(document.body); $('lang').textContent = EN ? 'Türkçe' : 'English'; $('lang').addEventListener('click', () => setLang(EN ? 'tr' : 'en'));
+translate(document.body); langMenu($('lang'), $('langs'));
 document.querySelector('#title h1').innerHTML = logo;
 const renderer = new THREE.WebGLRenderer({ canvas, context: canvas.getContext('webgl2', { alpha: false, antialias: true, stencil: false, powerPreference: 'high-performance' }) }); // no alpha: single hairs must not let the page behind shine through
 renderer.setPixelRatio(Math.min(devicePixelRatio, phone ? 1.75 : 2)); renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.0; renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFShadowMap; checkShadows(renderer);
@@ -48,7 +49,7 @@ function teach() {
 $('coachSkip').addEventListener('click', () => { learn(); coach = false; $('tutor').checked = false; });
 const KEYS = { a: () => turnHead(-1), arrowleft: () => turnHead(-1), d: () => turnHead(1), arrowright: () => turnHead(1), 1: () => pick(0), 2: () => pick(1), 3: () => tea(), z: () => reply('more'), x: () => reply('hm'), c: () => reply('still'), e: () => around(!walk.want), ' ': () => { if (wakeUp(true)) return; const p = wait.people.filter((q) => q.here && !q.again).sort((a, b) => a.patience - b.patience)[0]; if (p) promise(p.id); }, escape: () => settings(), p: () => settings(), m: () => { $('music').click(); } };
 addEventListener('keydown', (e) => { if (document.querySelector('dialog[open]') || e.metaKey || e.ctrlKey || e.altKey) return; const k = e.key.toLowerCase();
-  if (ui.now === 'title') { const l = [...document.querySelectorAll('#title nav button:not(:disabled), #lang')], i = l.indexOf(document.activeElement); if (k === 'arrowdown' || k === 'arrowup') { e.preventDefault(); l[(i < 0 ? (k === 'arrowdown' ? 1 : l.length - 1) : i + (k === 'arrowdown' ? 1 : l.length - 1)) % l.length]?.focus(); } else if (k === 'enter' && i < 0) start(); return; }
+  if (ui.now === 'title') { if (!$('langs').hidden) return; /* the list of languages has the keys while it is open */ const l = [...document.querySelectorAll('#title nav button:not(:disabled), #lang')], i = l.indexOf(document.activeElement); if (k === 'arrowdown' || k === 'arrowup') { e.preventDefault(); l[(i < 0 ? (k === 'arrowdown' ? 1 : l.length - 1) : i + (k === 'arrowdown' ? 1 : l.length - 1)) % l.length]?.focus(); } else if (k === 'enter' && i < 0) start(); return; }
   if (k === ' ' || k === 'enter') { if (document.activeElement?.matches('button:focus-visible')) return; e.preventDefault(); if (busy()) { if (flow.at === 'ask' && !tour.on) ask(); else flow.skip = true; if (tour.on) tour.t = Math.max(tour.t, tour.secs - 1.2); return; } } if (KEYS[k] && !(e.repeat && k.length === 1)) { if (k.startsWith('arrow')) e.preventDefault(); KEYS[k](); } });
 
 // ---- the right tool comes by itself: the brush where hair is dry, the blade where foam lies
